@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security check — Maximilian Jatzkowski</title>
-<meta name="description" content="A live, client-side audit of this site's own security posture.">
-<meta name="robots" content="noindex">
+<title>Security work — Maximilian Jatzkowski</title>
+<meta name="description" content="Authorized security work on a private lab: Vantage, Bastet, a Wazuh/Splunk SOC, a Metasploitable 2 run and an offline Splunk trainer.">
+<meta name="theme-color" content="#0a0b0c">
+<link rel="canonical" href="https://noxwer-beep.github.io/portfolio/security.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Security work — Maximilian Jatzkowski">
+<meta property="og:description" content="Scoped scans, SOC detection, and the notes that come after.">
+<meta property="og:url" content="https://noxwer-beep.github.io/portfolio/security.html">
+<meta property="og:image" content="https://noxwer-beep.github.io/portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/head.js"></script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/security.css">
-<script src="js/head.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="./" aria-label="Back to the homepage">
+    <a class="brand" href="./" aria-label="Maximilian Jatzkowski — home">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <rect width="64" height="64" rx="14" fill="#0a0b0c"/>
         <path d="M9 8 L23 21 H41 L55 8 V34 C55 46 45 57 32 57 C19 57 9 46 9 34 Z" fill="#f1f2ed" mask="url(#mj-eyes)"/>
@@ -31,9 +37,17 @@
       <span class="brand-name">mj</span>
       <span class="brand-tag">/security</span>
     </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="index.html#work">Projects</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
     <div class="head-meta">
-      <a class="back" href="./">← back to the site</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch theme">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
         <span class="theme-icon" aria-hidden="true"></span>
         <span class="theme-label">Light</span>
       </button>
@@ -42,48 +56,153 @@
 </header>
 
 <main id="main">
-  <section class="wrap sec-hero">
-    <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Runtime audit</p>
-    <h1 class="display">Security <em>check</em></h1>
-    <p class="lead">
-      This page audits the site it is running on, from inside your browser: the headers
-      the server actually sent, what this document loaded, and what it stored. Nothing
-      is sent anywhere — there is no backend to send it to.
-    </p>
 
-    <div class="verdict" id="verdict" aria-live="polite">
-      <span class="verdict-count">—</span>
-      <span class="verdict-label">running checks…</span>
+  <section class="section" id="top">
+    <div class="wrap">
+      <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Authorized work · private lab</p>
+      <h1 class="display">Scoped, tested,<br><em>written down.</em></h1>
+      <p class="lead">
+        I run these tools against my own network and a deliberately broken VM. The point
+        is not a screenshot of a terminal — it is the chain from a decision, to a result,
+        to a note someone else can follow.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="cv.html">
+          Read the CV
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M13 3H5.5M13 3v7.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="index.html#contact">Get in touch</a>
+      </div>
     </div>
   </section>
 
-  <section class="wrap sec-body">
-    <div class="checks" id="checks"></div>
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="index"><span>01</span>Work</p>
+        <h2 class="h2">Five things worth showing</h2>
+      </header>
 
-    <div class="limits">
-      <p class="index"><span>Note</span>What this page cannot see</p>
-      <p>
-        A browser cannot inspect the TLS certificate chain, HSTS state, firewall rules,
-        rate limits or the contents of the server. Those were verified out of band with
-        <span class="mono">curl</span>, <span class="mono">openssl</span> and
-        <span class="mono">nmap</span>; the results live in the README rather than in
-        a marketing badge. What you see below is measured, not claimed.
-      </p>
-      <p class="mono limits-foot">
-        <a href="./">← homepage</a> · <a href=".well-known/security.txt">security.txt</a>
-      </p>
+      <div class="rows">
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">01</span>
+          <h3 class="row-title"><a href="vantage.html">Vantage</a></h3>
+          <div class="row-body">
+            <p>A network scanner with a scope gate: it refuses to start until the target
+              range is written down. Confirmed findings stay separate from suspicion, and
+              the report keeps the evidence. 132 tests. On Metasploitable 2 it produced
+              33 findings at risk 87/100.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li><li>nmap</li><li>Scope control</li><li>Reporting</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">02</span>
+          <h3 class="row-title"><a href="https://github.com/Noxwer-beep/bastet">Bastet</a></h3>
+          <div class="row-body">
+            <p>A SOC/DFIR toolbox for the work before the ticket: triage an indicator,
+              read a log and find the brute force, look up the CVE, map it to ATT&amp;CK,
+              and write the case up. Offline where it can be, 155 tests.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li><li>IOC triage</li><li>ATT&amp;CK</li><li>DFIR</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">03</span>
+          <h3 class="row-title"><a href="homelab.html">Homelab SOC</a></h3>
+          <div class="row-body">
+            <p>Wazuh agents and an OPNsense feed forward into Splunk; a Cowrie honeypot
+              sits in an isolated VLAN. I wrote the local Wazuh rules, ran the attack
+              tests, and checked that a compromised target cannot reach the management
+              network. The public documentation is sanitized.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Wazuh</li><li>Splunk</li><li>Cowrie</li><li>Detection</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">04</span>
+          <h3 class="row-title"><a href="metasploitable.html">Metasploitable 2</a></h3>
+          <div class="row-body">
+            <p>An authorized run against a VM that exists to be broken: 23 open ports,
+              33 findings, three high. The vsftpd backdoor (CVE-2011-2523) and the PHP-CGI
+              argument injection (CVE-2012-1823) were confirmed without exploitation. Two
+              identical scans tested the scanner, not the target.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Nmap</li><li>Nuclei</li><li>CVE triage</li><li>Evidence</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">05</span>
+          <h3 class="row-title"><a href="https://noxwer-beep.github.io/splunk-soc-trainer/">Splunk SOC Trainer</a></h3>
+          <div class="row-body">
+            <p>An offline browser trainer for SPL and SOC triage: 12 modules, 36 lessons,
+              106 tasks and 4,778 simulated events. The query engine is a simulation, not
+              a Splunk replacement. No account, no build, no network calls.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>SPL</li><li>SOC triage</li><li>JavaScript</li><li>Training</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="index"><span>02</span>Method</p>
+        <h2 class="h2">How I work</h2>
+      </header>
+
+      <div class="rows">
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">01</span>
+          <h3 class="row-title">Scope first</h3>
+          <div class="row-body">
+            <p>Written authorization and a named target range before a single packet.
+              The tool enforces it; I don't rely on remembering it at 1am.</p>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">02</span>
+          <h3 class="row-title">Evidence over guesses</h3>
+          <div class="row-body">
+            <p>A finding is either confirmed or marked as suspicion. A second tool that
+              disagrees is useful data, not noise to average away.</p>
+          </div>
+        </article>
+
+        <article class="row reveal">
+          <span class="row-num" aria-hidden="true">03</span>
+          <h3 class="row-title">Write it down</h3>
+          <div class="row-body">
+            <p>Every non-obvious decision gets the reason and the rejected alternative.
+              If I can't explain the rule in six months, it is not finished.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="mono">© <span id="year">2026</span> Maximilian Jatzkowski · Germany</p>
-    <p class="mono">Checked in your browser · nothing leaves this page</p>
-    <p class="mono"><a href="./">Back to top ↑</a></p>
+    <p class="mono">© <span id="year">2026</span> Maximilian Jatzkowski · Marl, NRW</p>
+    <p class="mono colophon">Set in Space Grotesk &amp; Instrument Serif · no framework, no tracking</p>
+    <p class="mono"><a href="cv.html">CV</a> · <a href="index.html">Home</a> · <a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 
-<script src="js/security.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

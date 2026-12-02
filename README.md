@@ -1,168 +1,92 @@
-# maximilian jatzkowski — portfolio
+# Maximilian Jatzkowski — portfolio
 
-A single-page portfolio: dark-first, one accent, no framework, no build step.
-Open `index.html` in a browser and it works.
+Static portfolio for IT security and SOC work. No framework, no build step, no
+tracking. Open `index.html` and it works.
 
-**Live:** <https://noxwer-beep.github.io/portfolio/> · **Repo:** <https://github.com/Noxwer-beep/portfolio>
+**Live:** <https://noxwer-beep.github.io/portfolio/>  
+**Repo:** <https://github.com/Noxwer-beep/portfolio>
+
+## Pages
+
+| File | Content |
+| --- | --- |
+| `index.html` | Home: current focus, selected work, background, contact |
+| `security.html` | Security work: Vantage, Bastet, homelab SOC, Metasploitable 2, Splunk trainer |
+| `cv.html` | Public CV in German, without phone number or photo |
+| `vantage.html` | Case study: authorised network scanner |
+| `warden.html` | Case study: homelab health and drift |
+| `homelab.html` | Case study: Proxmox, OPNsense, VLANs and the SOC on top |
+| `404.html` | Static not-found page |
+
+The site is English. The CV is German because it is written for the German job
+market.
+
+## Structure
 
     portfolio/
-    ├── index.html          all content lives here
-    ├── vantage.html        case study: the Vantage scanner
-    ├── warden.html         case study: the homelab health tool
-    ├── homelab.html        case study: the infrastructure itself
-    ├── 404.html            served by nginx for unknown paths
-    ├── security.html       the "security check" page
+    ├── index.html
+    ├── security.html
+    ├── cv.html
+    ├── vantage.html
+    ├── warden.html
+    ├── homelab.html
+    ├── 404.html
     ├── css/
-    │   ├── styles.css      design tokens + layout
-    │   ├── project.css     case-study prose, code blocks, figures
-    │   └── 404.css
+    │   ├── styles.css       tokens, layout, components
+    │   ├── project.css      case-study prose
+    │   ├── cv.css           screen and print CV
+    │   └── fonts.css        self-hosted font faces
     ├── js/
-    │   ├── head.js         adds .js before first paint (CSP-safe, no inline script)
-    │   ├── main.js         clock, theme toggle, scroll reveal, the cat
+    │   ├── head.js          adds .js before first paint
+    │   ├── main.js          clock, theme, scroll reveal
     │   └── 404.js
     ├── assets/
-    │   ├── logo.svg        lockup for dark surfaces
-    │   ├── logo-light.svg  lockup for light surfaces
-    │   ├── mark.svg        cat mark on transparent
-    │   ├── favicon.svg     cat mark in a dark tile
-    │   ├── vantage-report.png    report screenshot (case study)
-    │   ├── vantage-findings.png  findings screenshot (case study)
-    │   ├── vantage-diff.png      scan diff (case study)
-    │   ├── warden-dashboard.png  the dashboard (case study)
-    │   └── designs/        8 previews for the designs gallery
-    ├── tools/build_logo.py regenerates the logo files
-    └── README.md
+    │   ├── cv.pdf           generated from cv.html
+    │   ├── og.png           1200×630 link preview
+    │   └── …                screenshots and logo files
+    ├── sitemap.xml
+    └── robots.txt
 
 ## Preview locally
 
-    cd ~/portfolio
-    python3 -m http.server 8787
-    # open http://localhost:8787
+    python -m http.server 8787
+    # http://localhost:8787
 
-Opening the file directly (`file://`) also works — nothing is fetched with JS.
+Opening the files directly with `file://` also works. Nothing is fetched at
+runtime except the self-hosted fonts.
 
-## Content status
+## CV PDF
 
-Real and final: name, email, homelab, Hack The Box, Metasploitable 2, AI agents,
-IT studies, cats.
+`assets/cv.pdf` is generated from `cv.html` with headless Edge:
 
-Still to fill in when available:
+    & 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' `
+      --headless --disable-gpu --no-pdf-header-footer `
+      --print-to-pdf='assets/cv.pdf' `
+      'file:///C:/path/to/portfolio/cv.html'
 
-1. **Hack The Box profile** — the contact link points at `https://www.hackthebox.com/`.
-   Swap in your public profile URL (`https://app.hackthebox.com/profile/…`).
-2. **LinkedIn** — still commented out in the contact `<ul>`. GitHub is live:
-   `https://github.com/Noxwer-beep`.
-3. **A CV** — no download link is wired up. If you add `assets/cv.pdf`, add a
-   `Download CV` button in `.hero-actions`.
-4. **`og:url`** — still `https://example.com`; set it to the live domain, and add an
-   `og:image` (1200×630) for link previews.
+Check that it stays two pages after content changes. The public CV intentionally
+has no phone number, street address or photo.
 
-## The cat
+## Design notes
 
-Three quiet appearances, no emoji, nothing that undermines the professional read:
-
-- a 17px sitting-cat glyph in the footer colophon (clickable, tooltip "Press c")
-- press `c` anywhere on the page and a cat trots across the bottom of the viewport
-- one line in About, one fact row ("Off-screen"), and a `Press c` hint in the
-  "This site" work entry
-
-It is ignored while typing in an input, and completely disabled under
-`prefers-reduced-motion`. To remove all of it: delete `.cat-runner` and `.cat-glyph`
-from `index.html`, the `/* the cat */` block in `css/styles.css`, and the
-`/* the cat */` block in `js/main.js`.
-
-## Logo
-
-The mark is a cat head whose ears are cut into the top edge of the silhouette;
-the pupils are knocked out with a mask (so the tile colour shows through rather
-than a painted-on colour), and the nose is the only accent — the same lime as the
-site. It is built from one geometry description, so the favicon, the header mark
-and the lockup can never drift apart.
-
-- **Header** — inline SVG mark at 26px next to live text `mj /dev`, so it stays
-  crisp on any display and inherits the hover tilt.
-- **Favicon** — the mark in a rounded dark tile.
-- **Lockups** — `logo.svg` (cream text, for dark surfaces) and `logo-light.svg`
-  (ink text, for white paper). The wordmark is *outlined paths*, not `<text>`, so
-  it renders identically on machines without Space Grotesk installed.
-
-Regenerating (needs a Space Grotesk TTF, OFL licensed — download it first):
-
-    FONT=/path/to/SpaceGrotesk.ttf python3 tools/build_logo.py
+- Two themes, dark first; the choice is stored in `localStorage`.
+- Self-hosted Space Grotesk, Instrument Serif and JetBrains Mono. No Google Fonts
+  request.
+- Scroll reveals are progressive enhancement. Without JavaScript, all sections
+  are visible.
+- `prefers-reduced-motion` disables animation and smooth scrolling.
+- Keyboard focus uses a visible outline; the theme toggle and nav are reachable
+  by tab.
+- Layout studies in the Designs section link to the separate `showcase` repo and
+  are secondary to the security work.
 
 ## Deployment
 
-This folder is the source; a copy is served from the homelab VM by a hardened
-rootless-Podman nginx container. Operational notes, the publish script and the
-remaining root-only steps (firewall, optional TLS) live in
-`/home/nox/srv/mj-portfolio/README-OPS.md`. Short version:
+GitHub Pages serves the repository root. A second copy runs on the homelab behind
+a rootless-Podman nginx container; operational notes live there, not in this
+repository.
 
-    /home/nox/srv/mj-portfolio/bin/deploy.sh
+## License
 
-## Related
-
-- `/home/nox/showcase` — eight alternative homepage concepts, same person, served
-  on :8089 and at <https://noxwer-beep.github.io/showcase/>. Three of them
-  (blueprint, aurora, ledger) are published as their own repositories.
-- `/home/nox/Obsidian/Engineering` — the vault with decisions, ops runbook and
-  build logs for both projects.
-
-## Design tokens
-
-All colors, fonts, and spacing are CSS variables at the top of `css/styles.css`.
-Two themes: `[data-theme="dark"]` (default) and `[data-theme="light"]`. The accent
-is a single value (`--accent`) — change it in one place and the page follows.
-
-- Display: Space Grotesk (self-hosted woff2)
-- Accent italic: Instrument Serif
-- Details / labels: JetBrains Mono
-
-Fonts are **self-hosted**: woff2 subsets live in `css/fonts/` and `css/fonts.css`
-declares them. No Google Fonts request, no visitor IPs leaving the network — which
-is also why the server's CSP can stay at `font-src 'self'`.
-
-To change or add a family, regenerate rather than hand-editing:
-
-    python3 tools/fetch_fonts.py "<google-css2-url>" /home/nox/portfolio
-
-(`tools/fetch_fonts.py` keeps only the latin and latin-ext subsets.)
-
-## Details worth knowing
-
-- The clock in the header shows Europe/Berlin time, updated every 15s.
-- Theme choice persists in `localStorage`; first visit follows the OS preference.
-- Scroll reveals are progressive enhancement: without JS every section is visible.
-- `prefers-reduced-motion` disables animation and smooth scrolling.
-- Anchor links use `scroll-margin-top` so section headings clear the sticky header.
-- Work entries are `<article>`s. Vantage's name is a link because a full case
-  study exists at `vantage.html`; the others stay unlinked rather than pointing at
-  dead pages.
-
-## Case studies
-
-Three full write-ups, all reusing the site's tokens via `css/project.css` — same
-header, same theme toggle, same footer, so they read as part of the site:
-
-- `vantage.html` — problem, the confidence model, the authorisation gate, what went
-  wrong on the first attempt.
-- `warden.html` — one file as the source of truth, availability vs trust, why drift
-  ordering is a judgement call.
-- `homelab.html` — the infrastructure the other two run against.
-
-Adding another: copy one, keep the header/footer blocks, replace the `.prose` body,
-add a `pj-meta` list at the top, and link it from the relevant `.work-name` in
-`index.html`.
-
-Figures use `<img width height>` plus `height: auto` — without it the height attribute
-wins over the CSS width and every screenshot renders squashed.
-
-## Deploying
-
-Any static host works, since there's no build step:
-
-- **GitHub Pages** — push to a repo, Settings → Pages → deploy from branch root.
-- **Cloudflare Pages / Netlify** — connect the repo, no build command, output dir `/`.
-- **Your own box** — drop the folder behind the reverse proxy you already run
-  (Traefik/Caddy), e.g. `caddy file-server --root ~/portfolio --domain example.com`.
-
-Before going live: the four items under "Content status".
+MIT for the code. The writing, screenshots and design are mine — read them, learn
+from them, don't republish them as your own.

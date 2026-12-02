@@ -40,6 +40,7 @@
     <nav class="nav" aria-label="Primary">
       <a href="index.html#focus">Focus</a>
       <a href="index.html#work">Work</a>
+      <a href="cv.html">CV</a>
       <a href="index.html#designs">Designs</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
@@ -83,6 +84,7 @@
       <div><dt>Switching</dt><dd>Managed, 802.1Q</dd></div>
       <div><dt>Isolation</dt><dd>Per-VLAN firewall rules</dd></div>
       <div><dt>Storage</dt><dd>NAS · 2×4TB RAIDZ1</dd></div>
+      <div><dt>SOC</dt><dd>Wazuh · Splunk · Cowrie</dd></div>
       <div><dt>Practice</dt><dd>Metasploitable 2, isolated</dd></div>
       <div><dt>Status</dt><dd>Running, documented</dd></div>
       <div><dt>Disclosure</dt><dd>Addressing redacted</dd></div>
@@ -191,7 +193,8 @@
           The diagram is the design. This is what answers today: OPNsense as gateway,
           router and DHCP; a Proxmox node; a services VM that hosts the sites and the
           tooling; a NAS with two 4TB drives in RAIDZ1 holding the backups; and a
-          Metasploitable 2 box that exists to be broken.
+          Metasploitable 2 box that exists to be broken. Since late 2026, a Wazuh
+          manager, a Splunk instance and a Cowrie honeypot run alongside them.
         </p>
         <p>
           Putting those two in the same rack is the whole exercise. The NAS holds the
@@ -212,7 +215,32 @@
           a rule, and that instinct is usually wrong.
         </p>
 
-        <h3><span class="num">05</span>Documentation is the deliverable</h3>
+        <h3><span class="num">05</span>SOC on top</h3>
+        <p>
+          Wazuh agents on the Linux hosts and an OPNsense feed meet in the Wazuh manager.
+          A small forwarder moves the alerts into Splunk every 30 seconds, into
+          <code>wazuh_alerts</code>; the Wazuh integration daemon would not run the script
+          reliably in this version. Cowrie sits in an isolated VLAN and accepts every
+          password by design — a login there is an event, not a compromise.
+        </p>
+        <p>
+          I wrote the local Wazuh rules (100200–100312) and then tested the path instead of
+          trusting the rule names:
+        </p>
+        <ul>
+          <li>hydra SSH brute force against the Ubuntu target → Wazuh 5710, 5760, 5763;</li>
+          <li>command injection with <code>;id</code> → command output in the target log;</li>
+          <li>Cowrie login and command → Wazuh 100202 and 100203;</li>
+          <li>new device and WAN change on the router → 100311 and 100312.</li>
+        </ul>
+        <p>
+          The isolation tests matter as much as the detections: a compromised target must
+          not reach the management network, the NAS, or the internet. The public write-up
+          describes the design and the tests; addresses and credentials stay private.
+          <a href="https://github.com/Noxwer-beep/homelab-infrastructure/blob/main/docs/12_SOC_Lab.md" rel="noopener">Read the SOC lab documentation</a>.
+        </p>
+
+        <h3><span class="num">06</span>Documentation is the deliverable</h3>
         <p>
           Every non-obvious decision gets a numbered entry with the reasoning and the
           alternative that was rejected. Four exist so far: the overall design
@@ -226,7 +254,7 @@
           attached is a config nobody will dare change.
         </p>
 
-        <h3><span class="num">06</span>What is published, and what is not</h3>
+        <h3><span class="num">07</span>What is published, and what is not</h3>
         <p>
           The architecture documentation is public, because the reasoning is worth
           sharing and the writing is part of the work. The addresses are not.
@@ -247,7 +275,7 @@
           contained the full detail and could not be redacted in place.
         </p>
 
-        <h3><span class="num">07</span>What's next</h3>
+        <h3><span class="num">08</span>What's next</h3>
         <ul>
           <li>ZFS storage pool — planned, not built, and documented as such.</li>
           <li>An inventory and health-check tool so "what runs where" stops living in
@@ -301,7 +329,7 @@
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p class="mono">© <span id="year">2026</span> Maximilian Jatzkowski · Germany</p>
+    <p class="mono">© <span id="year">2026</span> Maximilian Jatzkowski · Marl, NRW</p>
     <p class="mono colophon">
       Set in Space Grotesk &amp; Instrument Serif · no framework, no tracking
       <button class="cat-glyph" id="cat-glyph" type="button" aria-label="Release the cat" title="Press c">
@@ -313,7 +341,7 @@
         </svg>
       </button>
     </p>
-    <p class="mono"><a href="security.html">Security check</a> · <a href="#main">Back to top ↑</a></p>
+    <p class="mono"><a href="security.html">Security work</a> · <a href="#main">Back to top ↑</a></p>
   </div>
 </footer>
 
