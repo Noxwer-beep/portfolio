@@ -176,12 +176,6 @@
   padding: 0.28rem 0;
 }
 
-.cv-note {
-  margin-top: 0.6rem !important;
-  font-size: 0.8rem;
-  color: var(--paper-dim);
-}
-
 .cv-skills {
   margin: 0;
   display: grid;
